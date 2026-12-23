@@ -2,17 +2,17 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.parseablehq/parseable-mcp-server",
   "title": "Parseable",
-  "description": "Query logs, traces and metrics in Parseable with SQL and PromQL, and review alerts, dashboards and access.",
+  "description": "Query Parseable logs, traces and metrics with SQL and PromQL, and review alerts and dashboards.",
   "repository": {
     "url": "https://github.com/parseablehq/parseable-mcp-server",
     "source": "github"
   },
-  "version": "0.3.4",
+  "version": "0.3.5",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "@parseable/parseable-mcp-server",
-      "version": "0.3.4",
+      "version": "0.3.5",
       "transport": {
         "type": "stdio"
       },
