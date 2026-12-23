@@ -1,8 +1,8 @@
 {
-  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json",
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.parseablehq/parseable-mcp-server",
   "title": "Parseable",
-  "description": "Model Context Protocol server for Parseable. Lets LLMs discover and query Parseable.",
+  "description": "Query logs, traces and metrics in Parseable with SQL and PromQL, and review alerts, dashboards and access.",
   "repository": {
     "url": "https://github.com/parseablehq/parseable-mcp-server",
     "source": "github"
@@ -15,7 +15,50 @@
       "version": "0.3.4",
       "transport": {
         "type": "stdio"
-      }
+      },
+      "environmentVariables": [
+        {
+          "name": "PARSEABLE_URL",
+          "description": "Base URL of your Parseable instance",
+          "isRequired": true
+        },
+        {
+          "name": "PARSEABLE_API_KEY",
+          "description": "Parseable API key",
+          "isRequired": true,
+          "isSecret": true
+        },
+        {
+          "name": "PARSEABLE_TOOL_PROFILE",
+          "description": "Tool profile: core or full (default full)",
+          "isRequired": false
+        }
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://{mcp_host}/mcp",
+      "variables": {
+        "mcp_host": {
+          "description": "Host of your self-hosted Parseable MCP server",
+          "isRequired": true
+        }
+      },
+      "headers": [
+        {
+          "name": "X-Parseable-URL",
+          "description": "Base URL of your Parseable instance",
+          "isRequired": true
+        },
+        {
+          "name": "Authorization",
+          "description": "Bearer followed by your Parseable API key",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
     }
   ]
 }

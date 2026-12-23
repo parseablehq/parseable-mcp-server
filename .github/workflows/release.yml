@@ -48,6 +48,21 @@ jobs:
       - name: Publish
         run: npm publish --access public
 
+      - name: Wait for npm to serve the new version
+        run: |
+          PACKAGE="$(node -p "require('./package.json').name")"
+          VERSION="$(node -p "require('./package.json').version")"
+          for attempt in $(seq 1 30); do
+            if npm view "$PACKAGE@$VERSION" version >/dev/null 2>&1; then
+              echo "$PACKAGE@$VERSION is available on npm"
+              exit 0
+            fi
+            echo "Waiting for $PACKAGE@$VERSION on npm (attempt $attempt/30)"
+            sleep 10
+          done
+          echo "$PACKAGE@$VERSION did not appear on npm within 5 minutes"
+          exit 1
+
       - name: Install mcp-publisher
         run: |
           curl -L "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_$(uname -s | tr '[:upper:]' '[:lower:]')_$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/').tar.gz" | tar xz mcp-publisher
@@ -56,4 +71,12 @@ jobs:
         run: ./mcp-publisher login github-oidc
 
       - name: Publish server to MCP Registry
-        run: ./mcp-publisher publish
+        run: |
+          for attempt in 1 2 3 4 5; do
+            if ./mcp-publisher publish; then
+              exit 0
+            fi
+            echo "MCP Registry publish failed (attempt $attempt/5); retrying in 30s"
+            sleep 30
+          done
+          exit 1
